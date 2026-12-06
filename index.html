@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RSP-119 Quiz 5 Review</title>
+  <meta name="description" content="Study app for RSP-119 Quiz 5: airways, trachs, ET tubes, suctioning, intubation, extubation and bronchoscopy." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5e5a'/><path d='M50 18v38M50 56c-14 0-22 10-22 24M50 56c14 0 22 10 22 24' stroke='white' stroke-width='9' fill='none' stroke-linecap='round'/></svg>" />
+  <style>
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #14262b;
+  --ink-2: #4a5b5f;
+  --ink-3: #7d8b8e;
+  --line: #e2ddd1;
+  --teal: #0f5e5a;
+  --teal-2: #13807a;
+  --teal-soft: #dcebe7;
+  --coral: #c94f33;
+  --coral-soft: #f8e1d9;
+  --good: #1f7a4a;
+  --good-soft: #dff1e5;
+  --bad: #b8372b;
+  --bad-soft: #fbe3df;
+  --gold: #e8b23a;
+  --board: #13284a;
+  --board-2: #1b3767;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20, 38, 43, .06), 0 6px 20px rgba(20, 38, 43, .06);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1719;
+    --paper: #162124;
+    --ink: #e7eeec;
+    --ink-2: #b2c0bd;
+    --ink-3: #82918e;
+    --line: #26353a;
+    --teal: #5cc2b6;
+    --teal-2: #7ad3c8;
+    --teal-soft: #19332f;
+    --coral: #f08a6d;
+    --coral-soft: #3a221b;
+    --good: #6bd39a;
+    --good-soft: #163325;
+    --bad: #f2877a;
+    --bad-soft: #3b1d1a;
+    --board: #0d1c36;
+    --board-2: #163059;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; outline: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0 0 1em; }
+a { color: var(--teal); }
+b, strong { font-weight: 650; }
+sub { font-size: .7em; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; background: var(--teal); display: grid; place-items: center; }
+.brand-mark svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; }
+.brand-text { font-size: .98rem; }
+.brand-text strong { font-family: var(--serif); font-size: 1.05rem; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a {
+  white-space: nowrap; text-decoration: none; color: var(--ink-2);
+  padding: 7px 12px; border-radius: 999px; font-size: .93rem; font-weight: 500;
+}
+.tabs a:hover { background: var(--teal-soft); color: var(--ink); }
+.tabs a.active { background: var(--ink); color: var(--bg); }
+@media (max-width: 680px) {
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .tabs { width: 100%; }
+  main { padding: 20px 14px 40px; }
+  .tabs a { padding: 6px 10px; }
+  .hide-sm { display: none; }
+}
+
+.foot { text-align: center; font-size: .82rem; color: var(--ink-3); padding: 18px 20px 26px; border-top: 1px solid var(--line); }
+
+/* ---------- shared ---------- */
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+.muted { color: var(--ink-2); }
+.small { font-size: .88rem; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+
+.btn {
+  appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font: inherit; font-weight: 600; font-size: .95rem;
+  padding: 10px 16px; border-radius: 10px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; transition: transform .08s, background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--ink-3); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-2); border-color: var(--teal-2); }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #08201d; } }
+.btn.ghost { background: transparent; }
+.btn.good { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.btn.bad { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.kbd { font: 600 .72rem var(--sans); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--ink-3); }
+
+.chip {
+  appearance: none; font: inherit; font-size: .86rem; font-weight: 550;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-2);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); }
+.tag.quiz { background: var(--ink); color: var(--bg); }
+.tag.missed { background: var(--coral-soft); color: var(--coral); }
+
+.progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--teal); transition: width .3s; }
+
+/* ---------- home ---------- */
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: end; margin-bottom: 28px; }
+.hero p { font-size: 1.08rem; color: var(--ink-2); max-width: 46ch; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.stat .n { font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1; }
+.stat .l { font-size: .78rem; color: var(--ink-3); margin-top: 6px; }
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.mode { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 6px; transition: transform .15s, border-color .15s; }
+.mode:hover { transform: translateY(-2px); border-color: var(--teal); }
+.mode .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--teal-soft); display: grid; place-items: center; margin-bottom: 6px; }
+.mode .ico svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mode h3 { margin: 0; }
+.mode p { margin: 0; font-size: .9rem; color: var(--ink-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.miss { border-left: 4px solid var(--coral); }
+.miss-item { padding: 12px 0; border-top: 1px solid var(--line); }
+.miss-item:first-of-type { border-top: 0; padding-top: 4px; }
+.miss-item .q { font-weight: 600; margin-bottom: 4px; }
+.miss-item .a { color: var(--good); font-weight: 650; }
+.miss-item .w { font-size: .9rem; color: var(--ink-2); margin-top: 4px; }
+.numbers { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.numbers td { padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.numbers tr:first-child td { border-top: 0; }
+.numbers td:last-child { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; padding-left: 12px; }
+.heads li { margin-bottom: 8px; font-size: .92rem; }
+.heads { padding-left: 18px; margin: 0; }
+.last-score { font-size: .88rem; color: var(--ink-2); }
+@media (max-width: 860px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  .modes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 460px) { .modes { grid-template-columns: 1fr; } }
+
+/* ---------- study guide ---------- */
+.guide { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: start; }
+.toc { position: sticky; top: 74px; display: flex; flex-direction: column; gap: 2px; }
+.toc a { text-decoration: none; color: var(--ink-2); padding: 7px 10px; border-radius: 8px; font-size: .93rem; }
+.toc a:hover { background: var(--teal-soft); color: var(--ink); }
+.topic { margin-bottom: 18px; scroll-margin-top: 80px; }
+.topic-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.topic-head h2 { margin: 0; }
+.topic ul { margin: 0; padding: 0; list-style: none; }
+.topic li { padding: 10px 0 10px 22px; border-top: 1px solid var(--line); position: relative; }
+.topic li:first-child { border-top: 0; }
+.topic li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 7px; height: 7px; border-radius: 2px; background: var(--teal); transform: rotate(45deg); }
+.topic li b { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gold) 38%, transparent) 0); }
+@media (max-width: 760px) {
+  .guide { grid-template-columns: 1fr; }
+  .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: .84rem; }
+}
+
+/* ---------- quiz ---------- */
+.quiz-wrap { max-width: 760px; margin: 0 auto; }
+.setup-group { margin-bottom: 22px; }
+.setup-group > label, .setup-label { display: block; font-weight: 650; margin-bottom: 10px; }
+.qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.qcount { font-size: .88rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.qtext { font-family: var(--serif); font-size: 1.28rem; line-height: 1.4; margin: 18px 0 20px; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  appearance: none; text-align: left; font: inherit; color: var(--ink);
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--teal); }
+.opt .letter {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  font-weight: 700; font-size: .85rem; background: var(--bg); color: var(--ink-2); border: 1px solid var(--line);
+}
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--good); background: var(--good-soft); }
+.opt.correct .letter { background: var(--good); color: #fff; border-color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+.opt.dim { opacity: .55; }
+.explain { margin-top: 18px; padding: 16px 18px; border-radius: 12px; background: var(--teal-soft); animation: rise .25s ease; }
+.explain .verdict { font-weight: 700; margin-bottom: 4px; }
+.explain .verdict.ok { color: var(--good); }
+.explain .verdict.no { color: var(--bad); }
+.qfoot { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.score-ring { width: 150px; height: 150px; margin: 0 auto 10px; position: relative; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 12; }
+.score-ring .track { stroke: var(--line); }
+.score-ring .val { stroke: var(--teal); stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+.score-ring .pct { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 2.1rem; font-weight: 600; }
+.results-head { text-align: center; margin-bottom: 22px; }
+.review-item { padding: 14px 0; border-top: 1px solid var(--line); }
+.review-item .yours { color: var(--bad); font-size: .92rem; }
+.review-item .right { color: var(--good); font-weight: 650; font-size: .92rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- flashcards ---------- */
+.fc-wrap { max-width: 720px; margin: 0 auto; }
+.flip { perspective: 1400px; margin: 18px 0; cursor: pointer; }
+.flip-inner { position: relative; min-height: 290px; transition: transform .5s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.face.front { background: var(--paper); }
+.face.back { background: var(--teal); color: #fff; transform: rotateY(180deg); }
+@media (prefers-color-scheme: dark) { .face.back { color: #08201d; } }
+.face .big { font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.35; max-width: 30ch; }
+.face .hint { position: absolute; bottom: 14px; font-size: .78rem; opacity: .6; }
+.face .ftag { position: absolute; top: 16px; left: 18px; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.face .known { position: absolute; top: 14px; right: 16px; font-size: .75rem; font-weight: 700; color: var(--good); }
+.fc-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.fc-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; color: var(--ink-2); }
+.toggle { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; cursor: pointer; color: var(--ink-2); }
+.toggle input { accent-color: var(--teal); width: 16px; height: 16px; }
+
+/* ---------- jeopardy ---------- */
+.jp-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.jp-score { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jp-score.neg { color: var(--bad); }
+.board-scroll { overflow-x: auto; padding-bottom: 6px; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)); gap: 6px; background: #000; padding: 6px; border-radius: 14px; min-width: 680px; }
+.board .cat {
+  background: var(--board); color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  font-size: .82rem; text-align: center; padding: 14px 8px; display: grid; place-items: center; border-radius: 6px; min-height: 64px;
+}
+.board .tile {
+  appearance: none; border: 0; cursor: pointer; border-radius: 6px; min-height: 78px;
+  background: var(--board-2); color: var(--gold); font: 800 1.7rem var(--serif); text-shadow: 2px 2px 0 rgba(0,0,0,.45);
+  transition: filter .15s, transform .1s;
+}
+.board .tile:hover:not(:disabled) { filter: brightness(1.25); }
+.board .tile:disabled { cursor: default; background: #0b1527; color: transparent; text-shadow: none; }
+.board .tile.right:disabled { box-shadow: inset 0 -4px 0 #3fbf7f; }
+.board .tile.wrong:disabled { box-shadow: inset 0 -4px 0 #e0614f; }
+
+.modal-back { position: fixed; inset: 0; background: rgba(5, 12, 24, .72); display: grid; place-items: center; padding: 18px; z-index: 50; animation: fade .2s; }
+.modal {
+  width: min(720px, 100%); background: var(--board); color: #fff; border-radius: 18px; padding: 34px 30px 26px;
+  text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: rise .25s ease;
+}
+.modal .mcat { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--gold); }
+.modal .mclue { font-family: var(--serif); font-size: clamp(1.3rem, 3.4vw, 1.9rem); line-height: 1.35; margin: 16px 0 22px; text-transform: uppercase; }
+.modal .mans { font-size: 1.2rem; font-weight: 700; background: rgba(255,255,255,.08); border-radius: 12px; padding: 14px; margin-bottom: 20px; }
+.modal .row { justify-content: center; }
+.modal .btn { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.2); }
+.modal .btn.good { background: #2d9a62; border-color: #2d9a62; }
+.modal .btn.bad { background: #c64a3a; border-color: #c64a3a; }
+.modal .btn.primary { background: var(--gold); color: #1a1a1a; border-color: var(--gold); }
+@keyframes fade { from { opacity: 0; } }
+
+.empty { text-align: center; padding: 40px 20px; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 14v42M50 56c-15 0-24 11-24 28M50 56c15 0 24 11 24 28" /></svg>
+      </span>
+      <span class="brand-text"><strong>RSP-119</strong> Quiz 5 Review</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/guide" data-route="guide"><span class="hide-sm">Study </span>Guide</a>
+      <a href="#/cards" data-route="cards">Flashcards</a>
+      <a href="#/quiz" data-route="quiz"><span class="hide-sm">Practice </span>Quiz</a>
+      <a href="#/jeopardy" data-route="jeopardy">Jeopardy</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="foot">
+    Built from the RSP-119 Quiz 5 review sheet, Quiz 5, and the class Jeopardy board. A study aid only; your instructor and textbook come first.
+  </footer>
+
+  <script>
+/*
+ * RSP-119 Quiz 5 Review — content
+ * ------------------------------------------------------------
+ * Everything the app shows lives in this file, so you can add or
+ * fix questions without touching app.js.
+ *
+ * QUESTIONS: put the CORRECT answer FIRST in `options`.
+ * The app shuffles the choices every time, so order here doesn't matter.
+ *   source: "quiz"  = a question from the real Quiz 5
+ *           "guide" = written from the review sheet / Jeopardy board
+ */
+
+window.TOPICS = [
+  { id: "airways",    title: "BVM & Basic Airways", short: "Airways" },
+  { id: "trach",      title: "Trachs",              short: "Trachs" },
+  { id: "ett",        title: "ET Tubes",            short: "ET Tubes" },
+  { id: "suction",    title: "Suctioning",          short: "Suctioning" },
+  { id: "intubation", title: "Intubation",          short: "Intubation" },
+  { id: "trouble",    title: "Airway Troubleshooting", short: "Troubleshooting" },
+  { id: "extubation", title: "Post-Extubation",     short: "Extubation" },
+  { id: "bronch",     title: "Bronchoscopy",        short: "Bronch" }
+];
+
+/* ---------- STUDY GUIDE (from RSP119_Quiz_5_Review.docx) ---------- */
+window.GUIDE = {
+  airways: [
+    "<b>Bag-valve mask (BVM):</b> hook it up to O<sub>2</sub> at <b>15 L/min or more</b> with the reservoir attached.",
+    "Most common BVM complication: <b>gastric insufflation</b> (air in the stomach).",
+    "Trach and intubated patients must have a BVM <b>at the bedside, hooked up to O<sub>2</sub>, mask available</b>, in good working order. It goes along on <b>every transport</b>, mask included.",
+    "<b>Oral (oropharyngeal) airway:</b> for <b>semi-conscious and unconscious</b> patients, keeps the tongue from blocking the airway. Can also be used as a <b>bite block</b> in intubated patients.",
+    "<b>Nasal pharyngeal airway (trumpet):</b> for patients who need <b>frequent nasotracheal suctioning</b>. Prevents bleeding and trauma in the nose.",
+    "<b>LMA (laryngeal mask airway):</b> the airway most commonly used to ventilate during <b>short surgeries</b>."
+  ],
+  trach: [
+    "<b>Pilot line / pilot balloon:</b> used to inflate and deflate the cuff. The balloon has a <b>spring-loaded one-way valve</b> that keeps air in the cuff. Gently pinch it between thumb and index finger to judge how inflated it is.",
+    "An <b>overinflated cuff damages the trachea</b>: tracheo<b>malacia</b> (widening) or <b>stenosis</b> (narrowing).",
+    "<b>Cuff:</b> makes a seal in the trachea and <b>prevents aspiration</b>.",
+    "<b>Obturator:</b> used to insert the trach into the stoma; it <b>minimizes trauma and eases insertion</b>. Remove it once the trach is in.",
+    "<b>Inner cannula:</b> keeps the airway patent; it can be pulled out and replaced when it clogs.",
+    "<b>Fenestrated trach:</b> has holes in the curved part that sits inside the trachea. A non-fenestrated trach has none.",
+    "Putting a weaned trach patient back on the vent: <b>inflate the cuff (about 5–7 cc via the pilot balloon)</b>, then connect the ventilator.",
+    "<b>Passy-Muir valve:</b> <b>deflate the cuff FIRST</b>, then put the valve on, monitor, and add O<sub>2</sub> if needed."
+  ],
+  ett: [
+    "Parts: pilot line, pilot balloon, cuff, <b>standard adapter (15 mm ID / 22 mm OD)</b>, and a <b>radiopaque line</b> that shows up on chest X-ray.",
+    "Confirm placement with a chest X-ray (an <b>AP film</b>, taken at the bedside) <b>within 30 minutes of intubation</b>.",
+    "Adult ET tube sizes run <b>6.0–9.0 mm ID</b>. Females: <b>7.0, 7.5, 8.0</b>. Males: <b>7.5, 8.0, 8.5</b>.",
+    "Proper tip position on X-ray: <b>2–4 cm above the carina</b> (the review sheet also lists 3–5 cm).",
+    "Depth at the lip line: about <b>21–22 cm</b>. <b>27 cm</b> is too deep (right mainstem).",
+    "Cuff pressure: <b>20–30 cm H<sub>2</sub>O</b>. Don't go over 30 (the board's limit is 35). <b>40 cm H<sub>2</sub>O damages the tracheal mucosa.</b>",
+    "Purpose of the cuff on an ET tube or trach: <b>seal the trachea and prevent aspiration</b>."
+  ],
+  suction: [
+    "Complications: <b>hypoxemia</b> (the main one), infection, bleeding and trauma. Always watch the suction pressure, the patient and the monitor.",
+    "<b>Prevent hypoxemia:</b> preoxygenate for <b>30–60 seconds</b>. Watch the monitor for arrhythmias, <b>PVCs</b> and a vasovagal response.",
+    "<b>If any complication happens: stop suctioning immediately and give 100% O<sub>2</sub></b>, then let the patient recover.",
+    "Adult suction pressure: <b>100–150 mmHg</b>.",
+    "Catheter size for an <b>8.0 ET tube = 14 Fr</b>. Quick trick: double the tube size (8 × 2 = 16), then go one size down → 14.",
+    "<b>Closed-system (in-line) sterile suction catheter:</b> keeps <b>PEEP and FiO<sub>2</sub></b> on while you suction a ventilated patient.",
+    "<b>Leukens trap:</b> collects a sterile sputum sample for <b>culture & sensitivity</b> when you suspect infection (sputum turns yellow, green, brown, bloody, pink and frothy).",
+    "<b>Methylene blue (aspiration) test:</b> a swallow study with blue dye in applesauce, to check for a <b>tracheoesophageal fistula</b>."
+  ],
+  intubation: [
+    "Each attempt: <b>no longer than 30 seconds</b>.",
+    "<b>Equipment check:</b> attach the blade and make sure the light works (if not, change the battery or bulb). Inflate and deflate the cuff with a syringe; if it won't hold air, get a new tube. The <b>stylet must not stick out the end</b> of the tube.",
+    "Have ready: securing device, ETCO<sub>2</sub> detector, 10 cc syringe, lidocaine spray/jelly, <b>BVM on 15 L/min</b>, working suction with a Yankauer.",
+    "<b>Macintosh blade</b> (curved): tip goes in the <b>vallecula</b> and lifts the epiglottis indirectly. <b>Miller blade</b> (straight): <b>lifts the epiglottis directly</b>.",
+    "Verify the MD order and patient ID, and explain the procedure.",
+    "<b>Mallampati</b> grades I–IV. <b>Grades III and IV</b> need a <b>Glidescope or bronchoscope</b>.",
+    "Position: supine with a small towel behind the head. <b>Suspected C-spine injury: do NOT hyperextend the neck.</b>",
+    "Hyperoxygenate with the BVM for <b>30–60 seconds</b> and look for visible, ideally equal, chest rise.",
+    "Sedation: Propofol (Diprivan), Fentanyl or Morphine. Combative patient: paralyze with <b>Succinylcholine</b>. <b>Always sedate first, then paralyze.</b>",
+    "<b>After intubation, check:</b> bilateral and axillary breath sounds, the stomach (epigastrium), chest rise, ETCO<sub>2</sub> color change, rising SaO<sub>2</sub>, better color.",
+    "ETCO<sub>2</sub> detector measures about <b>5–6% CO<sub>2</sub></b> when the tube is in the trachea. A reading <b>near zero = esophagus</b>. <b>Gurgling over the stomach = esophageal intubation.</b>"
+  ],
+  trouble: [
+    "<b>Cuff leak:</b> air leaking from the airway, <b>gurgling</b>, <b>low VT, low VE, low PIP / low-pressure alarm</b>. Re-inflate the cuff with a 10 cc syringe. If it won't hold air, the trach or ET tube has to be replaced.",
+    "<b>Right mainstem intubation:</b> tube too deep at the lip (<b>27 cm</b>), louder breath sounds on the right, <b>unequal chest rise</b>, falling SaO<sub>2</sub>, high pressures. Check the <b>ET tube position</b> and pull it back.",
+    "Sudden desaturation + <b>asymmetrical chest movement</b> + <b>high-pressure alarm with every breath</b> + hard to bag → <b>check the ET tube position</b>.",
+    "Trach patient with a <b>high-pressure alarm and low VT</b>, and the suction catheter <b>won't pass</b> → the <b>inner cannula is probably clogged</b>; replace it."
+  ],
+  extubation: [
+    "Recognize post-extubation <b>stridor</b>: a loud, high-pitched sound on <b>inspiration</b>, often heard without a stethoscope, with tachypnea, retractions and falling SpO<sub>2</sub>.",
+    "<b>Inspiratory stridor</b> is the major sign of <b>glottic (and vocal cord) edema</b>.",
+    "Treat with an SVN of <b>racemic epinephrine 2.25%, 0.5 with 2.5 cc normal saline</b>. Listen over the neck for good airflow.",
+    "<b>Always be ready to reintubate.</b> If racemic epi doesn't work → <b>immediate reintubation</b>.",
+    "A <b>cool mist aerosol</b> is sometimes used to decrease swelling in the upper airway."
+  ],
+  bronch: [
+    "Bleeding after a biopsy: instill <b>epinephrine and/or iced saline</b> down the scope.",
+    "<b>RCP responsibilities:</b> equipment preparation, premedication, airway preparation and monitoring.",
+    "Prevent aspiration: the patient stays <b>NPO before and after</b> the procedure."
+  ]
+};
+
+/* Must-know numbers (shown on Home and in the Study Guide) */
+window.NUMBERS = [
+  ["BVM O<sub>2</sub> flow", "15 L/min or more"],
+  ["Preoxygenate before suctioning or intubating", "30–60 seconds"],
+  ["Max time per intubation attempt", "30 seconds"],
+  ["Adult suction pressure", "100–150 mmHg"],
+  ["Suction catheter for an 8.0 ET tube", "14 Fr"],
+  ["ET tube tip on X-ray", "2–4 cm above the carina"],
+  ["ET tube depth at the lip", "21–22 cm (27 cm = too deep)"],
+  ["Confirm with chest X-ray", "Within 30 minutes (AP film)"],
+  ["Cuff pressure", "20–30 cm H<sub>2</sub>O"],
+  ["Trach cuff inflation volume", "About 5–7 cc"],
+  ["ET adapter", "15 mm ID / 22 mm OD"],
+  ["Female ET tube sizes", "7.0 · 7.5 · 8.0"],
+  ["Male ET tube sizes", "7.5 · 8.0 · 8.5"],
+  ["ETCO<sub>2</sub> in the trachea", "About 5–6% CO<sub>2</sub>"],
+  ["Racemic epinephrine", "2.25%, 0.5 + 2.5 cc NS"]
+];
+
+/* Places where your materials give slightly different numbers */
+window.HEADS_UP = [
+  "<b>Cuff pressure:</b> the review sheet says don't exceed <b>30</b>; the Jeopardy board says 20–30 and never over <b>35</b>. Either way, <b>20–30 cm H<sub>2</sub>O</b> is the safe answer, and <b>40</b> is the damaging one.",
+  "<b>Tube tip on X-ray:</b> the sheet lists both 2–4 cm and 3–5 cm. The quiz answer was <b>2–4 cm above the carina</b>.",
+  "<b>Lip line:</b> the sheet says 21 cm and the board says 21–22 cm. Pick the answer near <b>21–22</b>; 27 cm means right mainstem.",
+  "<b>Cuff volume:</b> the quiz used <b>5–7 cc</b> for a trach cuff; the 10 cc syringe is just the equipment you use.",
+  "<b>Racemic epi dose:</b> your quiz writes \"0.5 mg\"; most textbooks write <b>0.5 mL</b> of the 2.25% solution. Look for the choice with <b>2.25% strength</b>."
+];
+
+/* ---------- QUESTION BANK ---------- */
+window.QUESTIONS = [
+  /* ===== The real Quiz 5 (20 questions) ===== */
+  { id: "q1", source: "quiz", topic: "intubation",
+    q: "After placing an endotracheal tube, the RCP is assessing the correct placement of the ET tube. Which of the following is the BEST method to do this initially?",
+    options: [
+      "Auscultate over the chest, listen to axillary breath sounds, observe equal chest rise, and use the end-tidal CO₂ detector to confirm ET tube placement.",
+      "Check the depth markings on the ET tube at the side of the mouth.",
+      "Stabilize the ET tube and obtain a chest X-ray.",
+      "Auscultate for equal breath sounds and listen over the stomach."
+    ],
+    why: "The best initial check combines several bedside methods at once: breath sounds (chest and axillae), chest rise, and ETCO₂. Any one alone can be fooled. The chest X-ray comes afterward (within 30 minutes) to confirm depth." },
+
+  { id: "q2", source: "quiz", topic: "trach",
+    q: "What is the purpose of the obturator in a trach set?",
+    options: [
+      "To minimize trauma and to ease insertion of the trach tube.",
+      "To inflate and deflate the cuff.",
+      "To provide ventilation while the tube is being inserted.",
+      "To assist in holding open the stoma while the tube is being inserted."
+    ],
+    why: "The obturator's smooth, rounded tip guides the trach into the stoma with less trauma. It's removed right after insertion (it blocks the tube). The pilot balloon, not the obturator, inflates the cuff." },
+
+  { id: "q3", source: "quiz", topic: "trach",
+    q: "A trach patient was being weaned off the ventilator for the day. It is now the night shift and the patient should be placed back on the mechanical ventilator. The RCP needs to:",
+    options: [
+      "Inflate the cuff of the trach tube with about 5–7 cc of air via the pilot balloon and place the patient back on the mechanical ventilator.",
+      "Keep the cuff deflated and place the patient back on the mechanical ventilator.",
+      "Ask the RN what to do.",
+      "Keep the patient on the aerosol trach device for the night shift and monitor."
+    ],
+    why: "A ventilated patient needs the cuff inflated so the set volume goes into the lungs instead of leaking out the upper airway, and to protect against aspiration. Inflate through the pilot balloon, then connect the vent." },
+
+  { id: "q4", source: "quiz", topic: "ett",
+    q: "When confirming proper ET tube placement on X-ray, the RCP should expect the proper placement of the ET tube to be at:",
+    options: [
+      "2–4 cm above the carina.",
+      "Directly touching the carina.",
+      "At the level of T4–T6 vertebrae.",
+      "6 cm above the carina."
+    ],
+    why: "The tip should sit 2–4 cm above the carina: low enough not to come out of the trachea, high enough not to slip into a mainstem bronchus when the head moves." },
+
+  { id: "q5", source: "quiz", topic: "trouble",
+    q: "A patient is on a mechanical ventilator. When the RCP enters the room, air can be heard leaking from the patient's airway and a loud gurgling sound can be heard. The low exhaled VT alarm and the low pressure alarm are sounding. What is wrong?",
+    options: [
+      "A cuff leak.",
+      "A pneumothorax.",
+      "Right mainstem intubation.",
+      "Increased airway resistance."
+    ],
+    why: "Air escaping around the tube plus gurgling, with LOW volume and LOW pressure alarms, is a cuff leak. Pneumothorax, right mainstem intubation and increased resistance all cause HIGH pressure alarms." },
+
+  { id: "q6", source: "quiz", topic: "airways",
+    q: "A patient needs frequent nasotracheal suctioning due to end-stage metastatic lung CA. What can be done to make the procedure easier for the patient?",
+    options: [
+      "Insert a nasopharyngeal airway.",
+      "Use a smaller size suction catheter.",
+      "Insert an oropharyngeal airway.",
+      "Intubate the patient."
+    ],
+    why: "A nasal trumpet gives the catheter a protected path, so repeated passes don't cause bleeding and trauma in the nose. It's also comfortable enough for a patient who is awake." },
+
+  { id: "q7", source: "quiz", topic: "extubation",
+    q: "A patient has just been extubated in the SICU. She is now tachypneic, diaphoretic, and her SaO₂ is dropping on a 40% cool mist aerosol mask. Loud inspiratory stridor can be heard without a stethoscope. The RCP should recommend:",
+    options: [
+      "Racemic epinephrine 0.5, 2.25% strength via SVN.",
+      "Albuterol 2.5 mg via SVN.",
+      "Keep the patient on the 40% cool mist aerosol and monitor.",
+      "Obtain a stat chest X-ray."
+    ],
+    why: "Post-extubation stridor comes from upper-airway (glottic) swelling. Racemic epi's alpha effect vasoconstricts and shrinks the swelling. Albuterol treats bronchospasm in the lower airways, not upper-airway edema." },
+
+  { id: "q8", source: "quiz", topic: "trouble",
+    q: "The RCP is called STAT to the ICU to evaluate a mechanically ventilated patient whose SaO₂ suddenly dropped to 78% on an FiO₂ of 40%. The patient has asymmetrical chest movement and the high pressure alarm sounds with every breath. Manual ventilation is difficult and won't deliver an adequate volume. The therapist should further evaluate the patient for:",
+    options: [
+      "Endotracheal tube position.",
+      "Pulmonary emboli.",
+      "Pulmonary edema.",
+      "Acute MI."
+    ],
+    why: "The clue is the airway findings: asymmetrical chest movement + high pressure + hard to bag = a mechanical airway problem, like a tube that slipped into the right mainstem. A PE causes sudden hypoxemia, but it doesn't make one side of the chest stop moving or set off high-pressure alarms. When the chest looks lopsided and pressures spike, check the tube first." },
+
+  { id: "q9", source: "quiz", topic: "ett",
+    q: "Within 30 minutes of intubation, the ET tube should be confirmed with:",
+    options: [
+      "An AP chest X-ray.",
+      "A PA chest X-ray.",
+      "An end-tidal CO₂ detector.",
+      "Auscultation of breath sounds bilaterally."
+    ],
+    why: "An intubated patient can't stand up in radiology, so the film is a portable AP (front-to-back) film taken at the bedside. ETCO₂ and breath sounds are done right away, but only an X-ray shows the tube's depth." },
+
+  { id: "q10", source: "quiz", topic: "trouble",
+    q: "A patient is trached and mechanically ventilated. The high pressure alarm is sounding along with the low VT alarm. The suction catheter won't go down the trach tube. What should the RCP do?",
+    options: [
+      "Check the patient's inner cannula; it is probably clogged and needs to be replaced.",
+      "Keep attempting to insert the suction catheter with all their force.",
+      "Silence the ventilator alarm.",
+      "Give a stat albuterol nebulizer treatment."
+    ],
+    why: "High pressure + low volume + a catheter that won't pass = something is blocking the tube. The inner cannula is the part that clogs with secretions, and it can be pulled out and swapped quickly." },
+
+  { id: "q11", source: "quiz", topic: "suction",
+    q: "The RCP is suctioning a patient in the ICU and PVCs appear on the heart monitor. The RCP should:",
+    options: [
+      "Stop suctioning the patient and provide 100% O₂.",
+      "Do nothing; keep suctioning, as this is a normal response.",
+      "Obtain a larger size suction catheter.",
+      "Suction the patient for 60 seconds or longer."
+    ],
+    why: "PVCs during suctioning are a sign of hypoxemia. The rule for any suctioning complication: stop, give 100% O₂, and let the patient recover." },
+
+  { id: "q12", source: "quiz", topic: "suction",
+    q: "A patient is intubated with a size 8.0 ET tube. What is the proper size French suction catheter to use?",
+    options: ["14 French", "10 French", "16 French", "8 French"],
+    why: "Double the tube size and go one size down: 8.0 × 2 = 16 → 14 Fr. That leaves room around the catheter so air can still get in while you suction." },
+
+  { id: "q13", source: "quiz", topic: "trach",
+    q: "A trach patient is being placed on the Passy-Muir valve. What should the RCP do with the cuff on the trach?",
+    options: [
+      "Deflate the patient's cuff, then place the valve on the trach and monitor the patient. Place O₂ if necessary.",
+      "Keep the cuff inflated and the valve on.",
+      "Ask the speech therapist what to do.",
+      "Have the patient place the Passy-Muir valve on their trach, then deflate the cuff."
+    ],
+    why: "The Passy-Muir is a one-way valve: air goes in through the trach but has to come out around it, through the vocal cords. With the cuff inflated, the patient can't exhale at all. Always deflate first, then put the valve on." },
+
+  { id: "q14", source: "quiz", topic: "intubation",
+    q: "A spontaneously breathing patient has just been intubated, and the CO₂ detector on the proximal end of the ET tube reads near zero. The respiratory therapist should suspect:",
+    options: [
+      "The tube is in the esophagus.",
+      "The tube is in the trachea.",
+      "The tube is in the right mainstem bronchus and should be withdrawn 4 cm.",
+      "The tube is at the level of the carina and should be withdrawn 2 cm."
+    ],
+    why: "CO₂ comes from the lungs. A tube anywhere in the airway (even a mainstem bronchus) picks up about 5–6% CO₂. Near zero means the tube is in the stomach's path: the esophagus." },
+
+  { id: "q15", source: "quiz", topic: "ett",
+    q: "Which of the following increases the potential for damage to the tracheal mucosa from the endotracheal tube?",
+    options: [
+      "Maintaining cuff pressure at 40 cm H₂O.",
+      "Inflating the cuff to minimal occluding volume.",
+      "Using the minimal leak technique.",
+      "Maintaining cuff pressure of 30 cm H₂O."
+    ],
+    why: "Above about 30 cm H₂O, the cuff squeezes off blood flow to the tracheal wall, which can lead to ischemia, malacia or stenosis. Keep it 20–30. MOV and minimal leak are the techniques used to AVOID overinflating." },
+
+  { id: "q16", source: "quiz", topic: "airways",
+    q: "Which of the following airways is most commonly used in short surgeries to provide ventilation during the procedure?",
+    options: [
+      "Laryngeal mask airway (LMA)",
+      "Oropharyngeal airway",
+      "Esophageal-tracheal Combitube",
+      "Double-lumen ET tube"
+    ],
+    why: "The LMA sits over the larynx without passing through the cords: quick to place and less traumatic, which is ideal for short cases. An oral airway can't ventilate on its own, and the Combitube is a rescue device." },
+
+  { id: "q17", source: "quiz", topic: "intubation",
+    q: "A Macintosh laryngoscope blade is selected to orally intubate a patient. When properly positioned, the blade will rest:",
+    options: [
+      "In the vallecula.",
+      "1 cm past the vocal cords.",
+      "Directly under the epiglottis.",
+      "Directly above the epiglottis."
+    ],
+    why: "The curved Mac blade tip goes into the vallecula (the groove in front of the epiglottis) and lifts it indirectly. The straight Miller blade goes under the epiglottis and lifts it directly." },
+
+  { id: "q18", source: "quiz", topic: "extubation",
+    q: "Five minutes after extubation, the therapist observes marked inspiratory stridor, intercostal retractions, labored breathing and a decreasing SpO₂. Aerosolized racemic epinephrine has been given with no effect. The therapist should recommend:",
+    options: [
+      "Immediate reintubation.",
+      "An SVN treatment with albuterol.",
+      "A cool, bland aerosol device at 40%.",
+      "Manual ventilation with bag/valve and mask."
+    ],
+    why: "Racemic epi was the treatment, and it failed. With worsening distress the airway is closing, so secure it: reintubate. That's why you always have intubation equipment ready after extubation." },
+
+  { id: "q19", source: "quiz", topic: "bronch",
+    q: "During a fiberoptic bronchoscopy, the airway begins to bleed after a tissue biopsy. Which should be instilled down the bronchoscope to help stop the bleeding?",
+    options: ["Epinephrine", "Xylocaine", "Hypertonic saline", "Isoproterenol"],
+    why: "Epinephrine is a vasoconstrictor, so it clamps down on the bleeding vessels. Iced saline works too. Xylocaine (lidocaine) only numbs the airway." },
+
+  { id: "q20", source: "quiz", topic: "extubation",
+    q: "Inspiratory stridor is the major clinical sign of:",
+    options: ["Glottic edema", "Tracheal stenosis", "Tracheal malacia", "Laryngeal malacia"],
+    why: "Stridor is the sound of air squeezing through a narrowed UPPER airway on inspiration. In this course it's linked to glottic edema, the swelling after extubation (the Jeopardy board says it too: glottic and vocal cord edema cause inspiratory stridor). Tracheal stenosis is a long-term complication from cuff overinflation, not the classic stridor answer here." },
+
+  /* ===== Extra practice: written from the review sheet & Jeopardy board ===== */
+  { id: "g1", source: "guide", topic: "airways",
+    q: "What is the most common complication of bag-valve-mask ventilation?",
+    options: ["Gastric insufflation (air in the stomach)", "Pneumothorax", "Hypercapnia", "Bradycardia"],
+    why: "When you bag with a mask, some air goes down the esophagus and fills the stomach. That raises the risk of vomiting and aspiration." },
+
+  { id: "g2", source: "guide", topic: "airways",
+    q: "A BVM must be connected to an O₂ flowmeter running at:",
+    options: ["15 L/min or greater", "5 L/min", "8 L/min", "10 L/min"],
+    why: "15 L/min or more keeps the reservoir bag full so the patient gets close to 100% O₂." },
+
+  { id: "g3", source: "guide", topic: "airways",
+    q: "Which statement about BVMs for trach and intubated patients is TRUE?",
+    options: [
+      "One must be at the bedside, hooked up to O₂ with a mask, and go along on every transport.",
+      "One is only needed while the patient is in the ICU.",
+      "One is only needed during transports.",
+      "It can be kept at the nurses' station to save space."
+    ],
+    why: "If the tube comes out or blocks, you need to ventilate within seconds, so the BVM stays at the bedside, hooked up and ready, and travels with the patient (mask included)." },
+
+  { id: "g4", source: "guide", topic: "airways",
+    q: "An oropharyngeal airway is indicated for:",
+    options: [
+      "A semi-conscious or unconscious patient whose tongue is obstructing the airway",
+      "An awake patient with an intact gag reflex",
+      "A patient who needs frequent nasotracheal suctioning",
+      "Long-term ventilation"
+    ],
+    why: "An oral airway lifts the tongue off the back of the throat. An awake patient will gag on it; frequent NT suctioning calls for a nasal trumpet." },
+
+  { id: "g5", source: "guide", topic: "airways",
+    q: "Besides keeping the tongue out of the way, an oral airway can be used in an intubated patient as a:",
+    options: ["Bite block", "Tube stabilizer for X-ray", "Suction port", "Cuff pressure gauge"],
+    why: "It keeps the patient from biting down on and kinking the ET tube." },
+
+  { id: "g6", source: "guide", topic: "trach",
+    q: "Chronic overinflation of a trach cuff can damage the trachea, causing:",
+    options: [
+      "Tracheomalacia (widening) or stenosis (narrowing)",
+      "Glottic edema only",
+      "Pneumothorax",
+      "A tracheoesophageal fistula test to read positive"
+    ],
+    why: "Too much cuff pressure cuts off blood flow to the tracheal wall. It can soften and widen (malacia) or scar and narrow (stenosis)." },
+
+  { id: "g7", source: "guide", topic: "trach",
+    q: "What keeps the air inside a trach or ET tube cuff after you inflate it?",
+    options: [
+      "A spring-loaded one-way valve in the pilot balloon",
+      "The obturator",
+      "The inner cannula",
+      "The 15 mm adapter"
+    ],
+    why: "The pilot balloon's one-way valve opens for the syringe and seals when you remove it. You can pinch the balloon to feel roughly how full the cuff is." },
+
+  { id: "g8", source: "board", topic: "trach",
+    q: "A trach that has holes in the curved portion that sits inside the patient's trachea is a:",
+    options: ["Fenestrated trach", "Non-fenestrated trach", "Cuffless trach", "Double-cannula trach"],
+    why: "Fenestrations are the holes. They let air pass up through the larynx, which helps the patient speak." },
+
+  { id: "g9", source: "board", topic: "trach",
+    q: "Which part of the trach is inserted to maintain airway patency and can be removed for cleaning or replacement?",
+    options: ["Inner cannula", "Obturator", "Pilot balloon", "Outer flange"],
+    why: "The inner cannula is the removable liner. When it clogs with secretions, you swap it instead of changing the whole trach." },
+
+  { id: "g10", source: "guide", topic: "ett",
+    q: "The standard ET tube adapter that connects to the BVM or ventilator measures:",
+    options: ["15 mm ID / 22 mm OD", "22 mm ID / 15 mm OD", "10 mm ID / 15 mm OD", "8 mm ID / 14 mm OD"],
+    why: "Every ET tube and trach has the same 15 mm connector, so any bag or vent circuit fits." },
+
+  { id: "g11", source: "guide", topic: "ett",
+    q: "What is the radiopaque line on an ET tube used for?",
+    options: [
+      "Verifying tube position on chest X-ray",
+      "Measuring cuff pressure",
+      "Showing the depth at the lip line",
+      "Marking where to cut the tube"
+    ],
+    why: "The line shows up on the film so you can see exactly where the tip sits relative to the carina." },
+
+  { id: "g12", source: "guide", topic: "ett",
+    q: "Which ET tube sizes are typical for an adult female?",
+    options: ["7.0, 7.5, 8.0", "7.5, 8.0, 8.5", "5.0, 5.5, 6.0", "8.5, 9.0, 9.5"],
+    why: "Females: 7.0–8.0. Males: 7.5–8.5. The full adult range is 6.0–9.0 mm ID." },
+
+  { id: "g13", source: "guide", topic: "suction",
+    q: "The normal suction pressure range for an adult is:",
+    options: ["100–150 mmHg", "60–80 mmHg", "80–100 mmHg", "150–200 mmHg"],
+    why: "100–150 mmHg clears secretions without pulling so hard that it injures the mucosa or drops lung volume." },
+
+  { id: "g14", source: "board", topic: "suction",
+    q: "To prevent hypoxemia during suctioning, the RCP should preoxygenate for:",
+    options: ["30–60 seconds", "5–10 seconds", "2–3 minutes", "5 minutes"],
+    why: "30–60 seconds of extra O₂ builds a reserve before suction pulls air out of the lungs." },
+
+  { id: "g15", source: "board", topic: "suction",
+    q: "What is the main complication of suctioning?",
+    options: ["Hypoxemia", "Hypercapnia", "Pneumothorax", "Gastric insufflation"],
+    why: "Suction removes air along with secretions. Infection, bleeding and trauma are the other complications." },
+
+  { id: "g16", source: "board", topic: "suction",
+    q: "To maintain PEEP and FiO₂ on the mechanical ventilator while suctioning, the RCP should use:",
+    options: [
+      "A closed-system sterile suction catheter",
+      "A Yankauer",
+      "An open suction kit with a larger catheter",
+      "A Leukens trap"
+    ],
+    why: "An in-line (closed) catheter stays inside the circuit, so you never disconnect the patient from the vent." },
+
+  { id: "g17", source: "board", topic: "suction",
+    q: "A ventilated patient's secretions have turned green, and the doctor suspects a respiratory infection. What device collects a sterile sample during suctioning?",
+    options: ["Leukens trap", "Closed suction catheter", "Yankauer", "Methylene blue kit"],
+    why: "The Leukens trap sits between the catheter and the suction tubing and catches sputum for culture & sensitivity." },
+
+  { id: "g18", source: "board", topic: "bronch",
+    q: "The methylene blue test is used to:",
+    options: [
+      "Check for a tracheoesophageal fistula",
+      "Measure cuff pressure",
+      "Confirm ET tube placement",
+      "Detect a pneumothorax"
+    ],
+    why: "The patient swallows blue-dyed applesauce. If blue shows up in trach secretions, food is getting from the esophagus into the trachea." },
+
+  { id: "g19", source: "guide", topic: "intubation",
+    q: "Each intubation attempt should last no longer than:",
+    options: ["30 seconds", "60 seconds", "2 minutes", "10 seconds"],
+    why: "After 30 seconds, stop and reoxygenate with the BVM before trying again." },
+
+  { id: "g20", source: "guide", topic: "intubation",
+    q: "During equipment prep, the laryngoscope light doesn't turn on. The RCP should:",
+    options: [
+      "Change the battery or the bulb",
+      "Use it anyway; the light isn't necessary",
+      "Switch to a Miller blade",
+      "Cancel the intubation"
+    ],
+    why: "Check the batteries in the handle first, then the bulb (on older blades)." },
+
+  { id: "g21", source: "guide", topic: "intubation",
+    q: "Before intubation, how do you check that an ET tube's cuff works?",
+    options: [
+      "Inflate and deflate it with a syringe; if it won't hold air, get a new tube",
+      "Squeeze the tube to check for kinks",
+      "Measure the cuff with a ruler",
+      "Wait until after the tube is placed and listen for a leak"
+    ],
+    why: "A broken cuff means a leak and aspiration risk. Find out before the tube is in the patient." },
+
+  { id: "g22", source: "board", topic: "intubation",
+    q: "The device inserted into the ET tube to give it rigidity is the:",
+    options: ["Stylet", "Obturator", "Inner cannula", "Bougie adapter"],
+    why: "The stylet shapes and stiffens the tube. Its tip must NOT stick out past the end of the tube, or it could tear the airway." },
+
+  { id: "g23", source: "board", topic: "intubation",
+    q: "Which laryngoscope blade directly lifts the epiglottis?",
+    options: ["Miller (straight) blade", "Macintosh (curved) blade", "Glidescope blade", "Yankauer"],
+    why: "Miller = straight, under the epiglottis, direct lift. Mac = curved, into the vallecula, indirect lift." },
+
+  { id: "g24", source: "guide", topic: "intubation",
+    q: "A patient's Mallampati score is Grade IV. What is the best approach?",
+    options: [
+      "Use a Glidescope or bronchoscope",
+      "Standard laryngoscope with a Mac blade",
+      "Nasal intubation without visualization",
+      "Delay intubation until the score improves"
+    ],
+    why: "Grades III and IV mean a hard view of the airway, so you need video (Glidescope) or a scope." },
+
+  { id: "g25", source: "guide", topic: "intubation",
+    q: "A trauma patient with a suspected C-spine injury needs intubation. How should the head be positioned?",
+    options: [
+      "Do not hyperextend the neck",
+      "Hyperextend the neck to get the best view",
+      "Turn the head to the side",
+      "Place the patient prone"
+    ],
+    why: "Hyperextending could worsen a spinal injury. Normally the patient is supine with a small towel behind the head." },
+
+  { id: "g26", source: "guide", topic: "intubation",
+    q: "What is the correct order for medicating a combative patient before intubation?",
+    options: [
+      "Sedate first, then paralyze",
+      "Paralyze first, then sedate",
+      "Paralyze only",
+      "Sedate only, never paralyze"
+    ],
+    why: "A paralyzed patient who isn't sedated is awake and unable to move. Sedate with Propofol, Fentanyl or Morphine, then paralyze with Succinylcholine." },
+
+  { id: "g27", source: "guide", topic: "intubation",
+    q: "Which drug is used to paralyze a combative patient for intubation?",
+    options: ["Succinylcholine", "Propofol (Diprivan)", "Fentanyl", "Racemic epinephrine"],
+    why: "Succinylcholine is the paralytic. Propofol and Fentanyl are sedatives." },
+
+  { id: "g28", source: "board", topic: "intubation",
+    q: "After intubation, gurgling is heard over the stomach. This means:",
+    options: [
+      "The tube is in the esophagus",
+      "The tube is in the right mainstem",
+      "The cuff is overinflated",
+      "Normal placement"
+    ],
+    why: "Air going into the stomach makes gurgling in the epigastrium. Pull the tube, reoxygenate and try again." },
+
+  { id: "g29", source: "board", topic: "intubation",
+    q: "After intubation of the trachea, the ETCO₂ device connected to the ET tube should measure approximately:",
+    options: ["5–6% CO₂", "0% CO₂", "21% CO₂", "40% CO₂"],
+    why: "Exhaled gas from the lungs is about 5–6% CO₂, which makes the colorimetric detector change color. Near zero = esophagus." },
+
+  { id: "g30", source: "board", topic: "ett",
+    q: "ET tube markings at the patient's lip line should be about:",
+    options: ["21–22 cm", "15 cm", "27 cm", "30 cm"],
+    why: "21–22 cm is typical for an adult. 27 cm is too deep and usually means right mainstem." },
+
+  { id: "g31", source: "guide", topic: "trouble",
+    q: "An intubated patient has louder breath sounds on the right, unequal chest rise, and the tube is at 27 cm at the lip. This is:",
+    options: [
+      "Right mainstem intubation",
+      "Esophageal intubation",
+      "A cuff leak",
+      "Left pneumothorax"
+    ],
+    why: "The right mainstem is straighter and wider, so a tube pushed too deep usually goes there. Pull it back to about 21–22 cm and recheck." },
+
+  { id: "g32", source: "guide", topic: "trouble",
+    q: "You suspect a cuff leak. What is the FIRST step?",
+    options: [
+      "Re-inflate the cuff with a 10 cc syringe and see if the leak stops",
+      "Replace the ET tube immediately",
+      "Increase the tidal volume",
+      "Order a chest X-ray"
+    ],
+    why: "Re-inflating usually stops the leak. If the gurgling continues and the cuff won't hold air, then the tube has to be replaced." },
+
+  { id: "g33", source: "board", topic: "ett",
+    q: "Trach cuff pressures should be kept between:",
+    options: ["20–30 cm H₂O", "10–15 cm H₂O", "35–45 cm H₂O", "50–60 cm H₂O"],
+    why: "20–30 seals the airway without cutting off blood flow to the tracheal wall. Don't exceed 30 (the board's absolute limit is 35)." },
+
+  { id: "g34", source: "board", topic: "ett",
+    q: "The purpose of the cuff on an ET tube or trach is to:",
+    options: [
+      "Prevent aspiration and make a seal in the trachea",
+      "Hold the tube at the correct depth",
+      "Allow the patient to speak",
+      "Humidify inspired gas"
+    ],
+    why: "The seal sends ventilator breaths into the lungs and keeps secretions from above from dripping down." },
+
+  { id: "g35", source: "guide", topic: "extubation",
+    q: "When treating post-extubation stridor with racemic epinephrine, what should the RCP always be prepared to do?",
+    options: ["Reintubate", "Perform a bronchoscopy", "Start CPAP", "Insert a nasal trumpet"],
+    why: "If the swelling doesn't respond, the airway can close. Keep intubation equipment ready." },
+
+  { id: "g36", source: "guide", topic: "extubation",
+    q: "Why is a cool mist aerosol sometimes used after extubation?",
+    options: [
+      "To decrease swelling in the upper airway",
+      "To dilate the bronchioles",
+      "To thin out lower-airway secretions only",
+      "To warm the inspired air"
+    ],
+    why: "Cool mist helps calm upper-airway inflammation. If stridor and distress worsen, though, racemic epi is the next step." },
+
+  { id: "g37", source: "board", topic: "bronch",
+    q: "Glottic edema and vocal cord edema cause:",
+    options: ["Inspiratory stridor", "Expiratory wheezing", "Crackles", "Pleural friction rub"],
+    why: "Upper-airway narrowing makes a high-pitched sound on inspiration. Wheezes come from the lower airways and are usually expiratory." },
+
+  { id: "g38", source: "board", topic: "bronch",
+    q: "The RCP's responsibilities during a fiberoptic bronchoscopy are:",
+    options: [
+      "Equipment preparation, monitoring, airway preparation and premedication",
+      "Performing the biopsy",
+      "Reading the pathology results",
+      "Sedating and paralyzing the patient"
+    ],
+    why: "The physician runs the scope; the RCP gets everything ready, numbs and preps the airway, and watches the patient throughout." },
+
+  { id: "g39", source: "board", topic: "bronch",
+    q: "To avoid the risk of aspiration with a fiberoptic bronchoscopy, the RCP should make sure the patient:",
+    options: [
+      "Stays NPO before and after the procedure",
+      "Eats a light meal right before the procedure",
+      "Drinks water during recovery to clear the throat",
+      "Receives a stat albuterol treatment"
+    ],
+    why: "The airway is numbed with lidocaine, so the gag reflex is weak. Nothing by mouth until it returns." },
+
+  { id: "g40", source: "guide", topic: "trach",
+    q: "Once a trach tube has been inserted using the obturator, the RCP should:",
+    options: [
+      "Remove the obturator right away",
+      "Leave the obturator in for 24 hours",
+      "Inflate the obturator",
+      "Connect the ventilator to the obturator"
+    ],
+    why: "The obturator plugs the tube, so the patient can't breathe through it. Take it out right away and keep it at the bedside in case of an emergency reinsertion." }
+];
+
+/* ---------- JEOPARDY BOARD (from your class review game) ---------- */
+window.JEOPARDY = [
+  { cat: "Intubation Equipment", topic: "intubation", clues: [
+    { v: 100, c: "Device that needs to be connected to an O₂ flowmeter at 15 LPM or greater.", a: "What is the BVM?" },
+    { v: 200, c: "This gets inserted into the ET tube to provide rigidity.", a: "What is the stylet?" },
+    { v: 300, c: "This device measures exhaled carbon dioxide when attached to the ET tube.", a: "What is the end-tidal CO₂ detector?" },
+    { v: 400, c: "This blade is curved and displaces the epiglottis indirectly into the vallecula.", a: "What is the Macintosh blade?" },
+    { v: 500, c: "This blade directly displaces the epiglottis.", a: "What is the Miller blade?" }
+  ]},
+  { cat: "Trachs", topic: "trach", clues: [
+    { v: 100, c: "This trach has holes in the curved portion that is inside the patient's trachea.", a: "What is a fenestrated trach?" },
+    { v: 200, c: "This is used to inflate and deflate the cuff.", a: "What is the pilot balloon?" },
+    { v: 300, c: "Cuff pressures should be between…", a: "What is 20–30 cm H₂O (and should not exceed 35 cm H₂O)?" },
+    { v: 400, c: "This device is used during initial insertion of the trach.", a: "What is the obturator?" },
+    { v: 500, c: "This device is inserted into the trach to maintain airway patency.", a: "What is the inner cannula?" }
+  ]},
+  { cat: "Suctioning", topic: "suction", clues: [
+    { v: 100, c: "The main complication from suctioning is…", a: "What is hypoxemia?" },
+    { v: 200, c: "When hypoxemia or a heart arrhythmia occurs, the RCP should…", a: "Stop suctioning, give 100% O₂, and allow the patient to recover." },
+    { v: 300, c: "To prevent hypoxemia during suctioning, the RCP needs to preoxygenate for…", a: "30 to 60 seconds." },
+    { v: 400, c: "To maintain PEEP and FiO₂ on the mechanical ventilator, the RCP should use…", a: "What is a closed-system sterile suction catheter?" },
+    { v: 500, c: "The device used to obtain a sterile sputum sample from a trached or intubated patient during suctioning.", a: "What is a Leukens trap?" }
+  ]},
+  { cat: "Bronchoscopy", topic: "bronch", clues: [
+    { v: 100, c: "This drug can be instilled directly down the ET tube or trach during a bronchoscopy to help stop bleeding.", a: "What is epinephrine?" },
+    { v: 200, c: "The RCP's responsibilities during fiberoptic bronchoscopy are…", a: "What is equipment preparation, monitoring, airway preparation and premedication?" },
+    { v: 300, c: "To avoid the risk of aspiration following a fiberoptic bronchoscopy, the RCP should…", a: "Make sure the patient is NPO before and after the procedure." },
+    { v: 400, c: "Glottic edema and vocal cord edema cause…", a: "What is inspiratory stridor?" },
+    { v: 500, c: "The methylene blue test is used to…", a: "Confirm a tracheoesophageal fistula." }
+  ]},
+  { cat: "Intubation", topic: "intubation", clues: [
+    { v: 100, c: "After intubation of the trachea, the ETCO₂ device is connected to the ET tube.", a: "What is measured: approximately 5–6% CO₂?" },
+    { v: 200, c: "After intubation there is gurgling heard over the stomach.", a: "What is intubation of the esophagus?" },
+    { v: 300, c: "Proper ET tube placement is…", a: "What is 2–4 cm above the carina?" },
+    { v: 400, c: "The purpose of a cuff on an ET tube or trach is…", a: "What is to prevent aspiration and to make a seal in the trachea?" },
+    { v: 500, c: "ET tube markings at the patient's lip line should be…", a: "What is 21–22 cm at the lip line?" }
+  ]}
+];
+
+/* ---------- EXTRA FLASHCARDS (added to the Jeopardy clues) ---------- */
+window.EXTRA_CARDS = [
+  { topic: "airways", f: "Most common complication of BVM ventilation", b: "Gastric insufflation (air in the stomach)" },
+  { topic: "airways", f: "Oral airway: who gets one, and what else is it used for?", b: "Semi-conscious and unconscious patients (keeps the tongue out of the airway). Also a bite block for intubated patients." },
+  { topic: "airways", f: "Nasal trumpet (NPA): when is it used?", b: "Frequent nasotracheal suctioning. Prevents bleeding and trauma in the nose." },
+  { topic: "airways", f: "Airway most used for short surgeries", b: "Laryngeal mask airway (LMA)" },
+  { topic: "trach", f: "Overinflated cuff can cause…", b: "Tracheomalacia (widening) or tracheal stenosis (narrowing)" },
+  { topic: "trach", f: "Passy-Muir valve: what happens to the cuff?", b: "DEFLATE the cuff first, then put on the valve. Monitor; add O₂ if needed." },
+  { topic: "trach", f: "Weaned trach patient going back on the vent", b: "Inflate the cuff (about 5–7 cc via the pilot balloon), then connect the ventilator." },
+  { topic: "ett", f: "Standard ET adapter size", b: "15 mm ID / 22 mm OD" },
+  { topic: "ett", f: "Adult ET tube sizes: female vs male", b: "Range 6.0–9.0. Female: 7.0, 7.5, 8.0. Male: 7.5, 8.0, 8.5." },
+  { topic: "ett", f: "X-ray confirmation: what kind, and when?", b: "Portable AP chest X-ray within 30 minutes of intubation (the radiopaque line shows the tip)." },
+  { topic: "suction", f: "Adult suction pressure", b: "100–150 mmHg" },
+  { topic: "suction", f: "Suction catheter size for an 8.0 ET tube", b: "14 Fr (8 × 2 = 16 → go one size down)" },
+  { topic: "suction", f: "Complications of suctioning", b: "Hypoxemia (main one), infection, bleeding & trauma, arrhythmias/PVCs, vasovagal response" },
+  { topic: "intubation", f: "Max time per intubation attempt", b: "30 seconds" },
+  { topic: "intubation", f: "Mallampati grades that need a Glidescope or bronchoscope", b: "Grades III and IV" },
+  { topic: "intubation", f: "Sedation vs paralysis order", b: "Sedate FIRST (Propofol/Diprivan, Fentanyl, Morphine), THEN paralyze (Succinylcholine)" },
+  { topic: "intubation", f: "Suspected C-spine injury: positioning", b: "Do NOT hyperextend the neck." },
+  { topic: "intubation", f: "Assessments right after intubation", b: "Bilateral + axillary breath sounds, listen over the stomach, chest rise, ETCO₂ color change, rising SaO₂, better color" },
+  { topic: "trouble", f: "Cuff leak: signs", b: "Air leaking, gurgling, LOW VT / VE / PIP (low-pressure alarm). Fix: re-inflate with a 10 cc syringe; replace the tube if it won't hold." },
+  { topic: "trouble", f: "Right mainstem intubation: signs", b: "Tube at about 27 cm, louder breath sounds on the right, unequal chest rise, falling SaO₂, high pressures. Fix: pull the tube back." },
+  { topic: "trouble", f: "Trach pt: high-pressure + low-VT alarms, catheter won't pass", b: "Clogged inner cannula. Replace it." },
+  { topic: "trouble", f: "Asymmetric chest movement + high-pressure alarm + hard to bag", b: "Check the ET TUBE POSITION (not PE, not MI)." },
+  { topic: "extubation", f: "Post-extubation stridor: treatment", b: "SVN racemic epinephrine 2.25% (0.5) + 2.5 cc NS. Listen over the neck. Be ready to reintubate." },
+  { topic: "extubation", f: "Racemic epi didn't work and the stridor is getting worse", b: "Immediate reintubation" },
+  { topic: "bronch", f: "Bleeding after a bronch biopsy: what do you instill?", b: "Epinephrine and/or iced saline" }
+];
+
+</script>
+  <script>
+/* RSP-119 Quiz 5 Review — app logic (no frameworks, no build step) */
+(function () {
+  "use strict";
+
+  const TOPICS = window.TOPICS, GUIDE = window.GUIDE, QUESTIONS = window.QUESTIONS,
+        JEOPARDY = window.JEOPARDY, EXTRA_CARDS = window.EXTRA_CARDS,
+        NUMBERS = window.NUMBERS, HEADS_UP = window.HEADS_UP;
+
+  const app = document.getElementById("app");
+  const topicById = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const SOURCE_LABEL = { quiz: "From Quiz 5", guide: "Review sheet", board: "Jeopardy board" };
+
+  /* ---------- saved progress (localStorage, safely) ---------- */
+  const KEY = "rsp119-quiz5-review-v2";
+  function freshState() {
+    return { history: [], missed: {}, known: {}, jp: { done: {}, score: 0 } };
+  }
+  let S = freshState();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) S = Object.assign(freshState(), JSON.parse(raw));
+  } catch (e) { /* storage blocked: progress just won't persist */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const $ = (sel, root = app) => root.querySelector(sel);
+  const $$ = (sel, root = app) => Array.from(root.querySelectorAll(sel));
+
+  function parseHash() {
+    const h = location.hash.replace(/^#\/?/, "");
+    const [path, qs] = h.split("?");
+    return { route: path || "home", params: new URLSearchParams(qs || "") };
+  }
+
+  let keyHandler = null; // per-view keyboard handler
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+    // a focused button already handles Enter/Space itself; don't double-fire
+    if (e.target.matches("button, a") && (e.key === "Enter" || e.key === " ")) return;
+    if (keyHandler) keyHandler(e);
+  });
+
+  function render() {
+    const { route, params } = parseHash();
+    keyHandler = null;
+    closeModal();
+    document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("active", a.dataset.route === route));
+    const views = { home: viewHome, guide: viewGuide, cards: viewCards, quiz: viewQuiz, jeopardy: viewJeopardy };
+    (views[route] || viewHome)(params);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+
+  /* =========================================================
+     HOME
+     ========================================================= */
+  function viewHome() {
+    const deckSize = buildDeck().length;
+    const best = S.history.length ? Math.max(...S.history.map(h => Math.round(h.score / h.total * 100))) : null;
+    const last = S.history[S.history.length - 1];
+    const missedQs = Object.keys(S.missed).map(id => qById[id]).filter(Boolean);
+
+    app.innerHTML = `
+      <section class="hero">
+        <div>
+          <div class="eyebrow">RSP-119 · Airway Management</div>
+          <h1>Quiz 5 Review</h1>
+          <p>Every question from Quiz 5, the review sheet, and the class Jeopardy board in one place. Read it, flip it, drill it, play it.</p>
+          ${last ? `<div class="last-score">Last practice quiz: <b>${last.score}/${last.total}</b> · ${new Date(last.date).toLocaleDateString()}</div>` : ""}
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">${QUESTIONS.length}</div><div class="l">practice questions</div></div>
+          <div class="stat"><div class="n">${deckSize}</div><div class="l">flashcards</div></div>
+          <div class="stat"><div class="n">${best === null ? "–" : best + "%"}</div><div class="l">best quiz score</div></div>
+        </div>
+      </section>
+
+      <section class="modes">
+        ${modeCard("#/guide", "Study Guide", "The review sheet, organized by topic, with the key numbers highlighted.", '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h6"/>')}
+        ${modeCard("#/cards", "Flashcards", "Flip through the Jeopardy clues and key facts. Mark what you know.", '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/>')}
+        ${modeCard("#/quiz", "Practice Quiz", "Shuffled multiple choice with an explanation after every answer.", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5v.01"/>')}
+        ${modeCard("#/jeopardy", "Jeopardy", "The class review board. Keep score and clear the board.", '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>')}
+      </section>
+
+      <section class="two">
+        <div class="card miss">
+          <div class="eyebrow" style="color:var(--coral)">Your weak spots</div>
+          <h2>Questions you've missed</h2>
+          ${missedQs.length ? `
+            <p class="small muted">Only you see this list; it's saved in your own browser. Answer a question correctly to clear it.</p>
+            ${missedQs.slice(0, 4).map(q => `
+              <div class="miss-item">
+                <div class="q">${esc(q.q)}</div>
+                <div class="a">✓ ${esc(q.options[0])}</div>
+                <div class="w">${esc(q.why)}</div>
+              </div>`).join("")}
+            ${missedQs.length > 4 ? `<p class="small muted" style="margin-top:8px">+ ${missedQs.length - 4} more</p>` : ""}
+            <div class="row" style="margin-top:14px">
+              <a class="btn primary" href="#/quiz?source=missed">Drill my missed questions (${missedQs.length})</a>
+            </div>` : `
+            <p class="muted">Nothing here yet. Any question you get wrong in the Practice Quiz will show up here so you can drill it later.</p>
+            <p class="small muted">Only you see this list; it's saved in your own browser.</p>
+            <div class="row" style="margin-top:14px">
+              <a class="btn primary" href="#/quiz">Take a practice quiz</a>
+            </div>`}
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:18px">
+            <div class="eyebrow">Memorize these</div>
+            <h2>Numbers that show up on the exam</h2>
+            <table class="numbers">${NUMBERS.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
+          </div>
+          <div class="card">
+            <div class="eyebrow" style="color:var(--coral)">Heads-up</div>
+            <h3>Where your materials don't quite match</h3>
+            <ul class="heads">${HEADS_UP.map(h => `<li>${h}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </section>`;
+  }
+  function modeCard(href, title, text, icon) {
+    return `<a class="card mode" href="${href}"><span class="ico"><svg viewBox="0 0 24 24">${icon}</svg></span><h3>${title}</h3><p>${text}</p></a>`;
+  }
+
+  /* =========================================================
+     STUDY GUIDE
+     ========================================================= */
+  function viewGuide() {
+    app.innerHTML = `
+      <div class="eyebrow">Study Guide</div>
+      <h1>Everything on the review sheet</h1>
+      <p class="muted" style="max-width:60ch">Grouped by topic. <b>Highlighted</b> text is what tends to show up as an answer choice.</p>
+      <div class="guide">
+        <nav class="toc" aria-label="Topics">
+          <a href="#numbers" data-jump="numbers">Key numbers</a>
+          ${TOPICS.map(t => `<a href="#${t.id}" data-jump="${t.id}">${t.title}</a>`).join("")}
+        </nav>
+        <div>
+          <section class="card topic" id="g-numbers">
+            <div class="topic-head"><h2>Key numbers</h2></div>
+            <table class="numbers">${NUMBERS.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
+          </section>
+          ${TOPICS.map(t => {
+            const n = QUESTIONS.filter(q => q.topic === t.id).length;
+            return `
+            <section class="card topic" id="g-${t.id}">
+              <div class="topic-head">
+                <h2>${t.title}</h2>
+                <span class="spacer"></span>
+                <a class="btn ghost small" href="#/quiz?topic=${t.id}&autostart=1">Quiz me (${n})</a>
+              </div>
+              <ul>${(GUIDE[t.id] || []).map(p => `<li>${p}</li>`).join("")}</ul>
+            </section>`;
+          }).join("")}
+        </div>
+      </div>`;
+    // in-page jumps without breaking the hash router
+    $$("[data-jump]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      const el = document.getElementById("g-" + a.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  /* =========================================================
+     FLASHCARDS
+     ========================================================= */
+  function buildDeck() {
+    const deck = [];
+    JEOPARDY.forEach((col, ci) => col.clues.forEach((cl, i) => {
+      deck.push({ id: `jp-${ci}-${i}`, topic: col.topic, label: col.cat, f: cl.c, b: cl.a });
+    }));
+    EXTRA_CARDS.forEach((c, i) => deck.push({ id: `x-${i}`, topic: c.topic, label: topicById[c.topic].title, f: c.f, b: c.b }));
+    return deck;
+  }
+
+  const FC = { topics: new Set(TOPICS.map(t => t.id)), hideKnown: false, order: null, i: 0, flipped: false };
+
+  function viewCards() {
+    const all = buildDeck();
+    if (!FC.order) FC.order = all.map(c => c.id);
+    const byId = Object.fromEntries(all.map(c => [c.id, c]));
+    const deck = () => FC.order.map(id => byId[id]).filter(c => c && FC.topics.has(c.topic) && !(FC.hideKnown && S.known[c.id]));
+
+    function draw() {
+      const d = deck();
+      if (FC.i >= d.length) FC.i = Math.max(0, d.length - 1);
+      const card = d[FC.i];
+      const knownCount = all.filter(c => S.known[c.id]).length;
+
+      app.innerHTML = `
+        <div class="fc-wrap">
+          <div class="eyebrow">Flashcards</div>
+          <h1>Flip, then rate yourself</h1>
+          <div class="chips" style="margin:14px 0 12px">
+            ${TOPICS.map(t => `<button class="chip" data-topic="${t.id}" aria-pressed="${FC.topics.has(t.id)}">${t.short}</button>`).join("")}
+          </div>
+          <div class="fc-meta">
+            <span>${d.length ? `Card <b>${FC.i + 1}</b> of ${d.length}` : "No cards"} · ${knownCount}/${all.length} marked known</span>
+            <span class="row">
+              <label class="toggle"><input type="checkbox" id="hideKnown" ${FC.hideKnown ? "checked" : ""}/> Hide known</label>
+              <button class="btn ghost small" id="shuf">Shuffle</button>
+              <button class="btn ghost small" id="resetKnown">Reset</button>
+            </span>
+          </div>
+          ${card ? `
+          <div class="flip ${FC.flipped ? "flipped" : ""}" id="flip" role="button" tabindex="0" aria-label="Flip card">
+            <div class="flip-inner">
+              <div class="face front">
+                <span class="ftag">${esc(card.label)}</span>
+                ${S.known[card.id] ? '<span class="known">✓ Known</span>' : ""}
+                <div class="big">${esc(card.f)}</div>
+                <span class="hint">Click or press Space to flip</span>
+              </div>
+              <div class="face back">
+                <span class="ftag">Answer</span>
+                <div class="big">${esc(card.b)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn" id="prev">← Prev</button>
+            <button class="btn bad" id="learning">Still learning</button>
+            <button class="btn good" id="gotit">Got it ✓</button>
+            <button class="btn" id="next">Next →</button>
+          </div>
+          <p class="small muted" style="text-align:center;margin-top:14px">
+            <span class="kbd">Space</span> flip · <span class="kbd">←</span> <span class="kbd">→</span> move · <span class="kbd">K</span> got it · <span class="kbd">L</span> still learning
+          </p>` : `<div class="card empty" style="margin-top:18px">${FC.hideKnown ? "You've marked every card in these topics as known. Nice work!" : "Pick at least one topic."}</div>`}
+        </div>`;
+
+      $$(".chip[data-topic]").forEach(b => b.addEventListener("click", () => {
+        const t = b.dataset.topic;
+        FC.topics.has(t) ? FC.topics.delete(t) : FC.topics.add(t);
+        FC.i = 0; FC.flipped = false; draw();
+      }));
+      $("#hideKnown").addEventListener("change", e => { FC.hideKnown = e.target.checked; FC.i = 0; FC.flipped = false; draw(); });
+      $("#shuf").addEventListener("click", () => { FC.order = shuffle(FC.order); FC.i = 0; FC.flipped = false; draw(); });
+      $("#resetKnown").addEventListener("click", () => { S.known = {}; save(); draw(); });
+      if (!card) return;
+      $("#flip").addEventListener("click", flip);
+      $("#prev").addEventListener("click", () => move(-1));
+      $("#next").addEventListener("click", () => move(1));
+      $("#gotit").addEventListener("click", () => rate(true));
+      $("#learning").addEventListener("click", () => rate(false));
+    }
+    function flip() { FC.flipped = !FC.flipped; const el = $("#flip"); if (el) el.classList.toggle("flipped", FC.flipped); }
+    function move(dir) {
+      const n = deck().length; if (!n) return;
+      FC.i = (FC.i + dir + n) % n; FC.flipped = false; draw();
+    }
+    function rate(known) {
+      const card = deck()[FC.i]; if (!card) return;
+      if (known) S.known[card.id] = true; else delete S.known[card.id];
+      save();
+      if (known && FC.hideKnown) { FC.flipped = false; draw(); } else move(1);
+    }
+    keyHandler = e => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+      else if (e.key === "ArrowRight") move(1);
+      else if (e.key === "ArrowLeft") move(-1);
+      else if (e.key.toLowerCase() === "k") rate(true);
+      else if (e.key.toLowerCase() === "l") rate(false);
+    };
+    draw();
+  }
+
+  /* =========================================================
+     PRACTICE QUIZ
+     ========================================================= */
+  let QZ = null; // active quiz session
+  const QSET = { topics: new Set(TOPICS.map(t => t.id)), source: "all", count: "20" };
+
+  function viewQuiz(params) {
+    if (params.get("topic") && topicById[params.get("topic")]) {
+      QSET.topics = new Set([params.get("topic")]); QSET.source = "all"; QSET.count = "all";
+    }
+    if (params.get("source")) { QSET.source = params.get("source"); QSET.topics = new Set(TOPICS.map(t => t.id)); QSET.count = "all"; }
+    if (params.get("autostart") || params.get("source") === "missed") {
+      if (startQuiz()) return;
+    }
+    if (QZ && !QZ.finished && !params.toString()) return drawQuestion();
+    drawSetup();
+  }
+
+  function pool() {
+    return QUESTIONS.filter(q => {
+      if (!QSET.topics.has(q.topic)) return false;
+      if (QSET.source === "quiz") return q.source === "quiz";
+      if (QSET.source === "new") return q.source !== "quiz";
+      if (QSET.source === "missed") return !!S.missed[q.id];
+      return true;
+    });
+  }
+
+  function drawSetup() {
+    const missedCount = Object.keys(S.missed).filter(id => qById[id]).length;
+    const n = pool().length;
+    const srcOpts = [
+      ["all", "Everything"], ["quiz", "Real Quiz 5 questions"], ["new", "New practice questions"], ["missed", `Ones I've missed (${missedCount})`]
+    ];
+    app.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="eyebrow">Practice Quiz</div>
+        <h1>Build a quiz</h1>
+        <p class="muted">Choices are shuffled every time, so you're learning the answer, not its position.</p>
+        <div class="card" style="margin-top:18px">
+          <div class="setup-group">
+            <div class="setup-label">Topics <button class="chip" id="allTopics" style="margin-left:8px">${QSET.topics.size === TOPICS.length ? "Clear" : "Select all"}</button></div>
+            <div class="chips">${TOPICS.map(t => `<button class="chip" data-topic="${t.id}" aria-pressed="${QSET.topics.has(t.id)}">${t.short}</button>`).join("")}</div>
+          </div>
+          <div class="setup-group">
+            <div class="setup-label">Questions from</div>
+            <div class="chips">${srcOpts.map(([v, l]) => `<button class="chip" data-src="${v}" aria-pressed="${QSET.source === v}" ${v === "missed" && !missedCount ? "disabled" : ""}>${l}</button>`).join("")}</div>
+          </div>
+          <div class="setup-group">
+            <div class="setup-label">How many</div>
+            <div class="chips">${["10", "20", "all"].map(v => `<button class="chip" data-count="${v}" aria-pressed="${QSET.count === v}">${v === "all" ? "All" : v}</button>`).join("")}</div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="start" ${n ? "" : "disabled"}>Start quiz →</button>
+            <span class="muted small">${n} question${n === 1 ? "" : "s"} match</span>
+          </div>
+        </div>
+      </div>`;
+    $$("[data-topic]").forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.topic; QSET.topics.has(t) ? QSET.topics.delete(t) : QSET.topics.add(t); drawSetup();
+    }));
+    $("#allTopics").addEventListener("click", () => {
+      QSET.topics = QSET.topics.size === TOPICS.length ? new Set() : new Set(TOPICS.map(t => t.id)); drawSetup();
+    });
+    $$("[data-src]").forEach(b => b.addEventListener("click", () => { QSET.source = b.dataset.src; drawSetup(); }));
+    $$("[data-count]").forEach(b => b.addEventListener("click", () => { QSET.count = b.dataset.count; drawSetup(); }));
+    $("#start").addEventListener("click", startQuiz);
+    keyHandler = e => { if (e.key === "Enter" && n) startQuiz(); };
+  }
+
+  function startQuiz(list) {
+    let qs = Array.isArray(list) ? list : shuffle(pool());
+    if (!Array.isArray(list) && QSET.count !== "all") qs = qs.slice(0, +QSET.count);
+    if (!qs.length) return false;
+    QZ = {
+      items: qs.map(q => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null })),
+      i: 0, finished: false
+    };
+    if (location.hash !== "#/quiz") history.replaceState(null, "", "#/quiz");
+    drawQuestion();
+    return true;
+  }
+
+  function drawQuestion() {
+    const it = QZ.items[QZ.i], q = it.q, total = QZ.items.length;
+    const answered = it.pick !== null;
+    const correctPos = it.order.indexOf(0);
+    const done = QZ.items.filter(x => x.pick !== null).length;
+    const right = QZ.items.filter(x => x.pick === 0).length;
+
+    app.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="qhead">
+          <span class="qcount">Question ${QZ.i + 1} / ${total}</span>
+          <span class="spacer"></span>
+          <span class="qcount">${right} correct so far</span>
+          <button class="btn ghost small" id="quit">End quiz</button>
+        </div>
+        <div class="progress"><span style="width:${done / total * 100}%"></span></div>
+        <div class="card" style="margin-top:18px">
+          <div class="row">
+            <span class="tag">${topicById[q.topic].short}</span>
+            <span class="tag ${q.source === "quiz" ? "quiz" : ""}">${SOURCE_LABEL[q.source]}</span>
+          </div>
+          <div class="qtext">${esc(q.q)}</div>
+          <div class="opts">
+            ${it.order.map((oi, pos) => {
+              let cls = "";
+              if (answered) {
+                if (oi === 0) cls = "correct";
+                else if (oi === it.pick) cls = "wrong";
+                else cls = "dim";
+              }
+              return `<button class="opt ${cls}" data-pos="${pos}" ${answered ? "disabled" : ""}><span class="letter">${LETTERS[pos]}</span><span>${esc(q.options[oi])}</span></button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="explain">
+              <div class="verdict ${it.pick === 0 ? "ok" : "no"}">${it.pick === 0 ? "Correct!" : `Not quite. The answer is ${LETTERS[correctPos]}.`}</div>
+              <div>${esc(q.why)}</div>
+            </div>` : ""}
+          <div class="qfoot">
+            ${QZ.i > 0 ? '<button class="btn ghost" id="back">← Back</button>' : ""}
+            <span class="spacer"></span>
+            <span class="small muted">${answered ? '<span class="kbd">Enter</span> next' : '<span class="kbd">1</span>–<span class="kbd">4</span> or <span class="kbd">A</span>–<span class="kbd">D</span> to answer'}</span>
+            ${answered ? `<button class="btn primary" id="next">${QZ.i + 1 === total ? "See results" : "Next →"}</button>` : ""}
+          </div>
+        </div>
+      </div>`;
+
+    $$(".opt").forEach(b => b.addEventListener("click", () => answer(+b.dataset.pos)));
+    $("#quit").addEventListener("click", finishQuiz);
+    if ($("#back")) $("#back").addEventListener("click", () => { QZ.i--; drawQuestion(); });
+    if ($("#next")) $("#next").addEventListener("click", next);
+
+    keyHandler = e => {
+      const k = e.key.toLowerCase();
+      if (!answered) {
+        let pos = -1;
+        if (/^[1-6]$/.test(k)) pos = +k - 1;
+        else if (/^[a-f]$/.test(k)) pos = k.charCodeAt(0) - 97;
+        if (pos >= 0 && pos < it.order.length) answer(pos);
+      } else if (e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); next(); }
+    };
+  }
+
+  function answer(pos) {
+    const it = QZ.items[QZ.i];
+    if (it.pick !== null) return;
+    it.pick = it.order[pos];
+    if (it.pick === 0) delete S.missed[it.q.id]; else S.missed[it.q.id] = 1;
+    save();
+    drawQuestion();
+  }
+  function next() {
+    if (QZ.i + 1 >= QZ.items.length) return finishQuiz();
+    QZ.i++; drawQuestion();
+  }
+
+  function finishQuiz() {
+    const answered = QZ.items.filter(x => x.pick !== null);
+    if (!answered.length) { QZ = null; return drawSetup(); }
+    QZ.finished = true;
+    const score = answered.filter(x => x.pick === 0).length, total = answered.length;
+    S.history.push({ date: Date.now(), score, total });
+    if (S.history.length > 50) S.history = S.history.slice(-50);
+    save();
+    const pct = Math.round(score / total * 100);
+    const wrong = answered.filter(x => x.pick !== 0);
+    const C = 2 * Math.PI * 62;
+    const msg = pct >= 90 ? "Exam-ready. Keep it fresh with a few flashcards." :
+                pct >= 75 ? "Solid. Go over the misses below and you're there." :
+                pct >= 60 ? "Getting there. Re-read those topics in the Study Guide, then retry your misses." :
+                            "Start with the Study Guide and flashcards, then come back to this.";
+
+    app.innerHTML = `
+      <div class="quiz-wrap">
+        <div class="card">
+          <div class="results-head">
+            <div class="score-ring">
+              <svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="62"/><circle class="val" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+              <div class="pct">${pct}%</div>
+            </div>
+            <h2>${score} of ${total} correct</h2>
+            <p class="muted">${msg}</p>
+            <div class="row" style="justify-content:center">
+              ${wrong.length ? '<button class="btn primary" id="retryWrong">Retry the ' + wrong.length + ' I missed</button>' : ""}
+              <button class="btn" id="again">New quiz</button>
+              <a class="btn ghost" href="#/guide">Study Guide</a>
+            </div>
+          </div>
+          ${wrong.length ? `<h3>Review your misses</h3>` + wrong.map(x => `
+            <div class="review-item">
+              <div class="row" style="margin-bottom:6px"><span class="tag">${topicById[x.q.topic].short}</span></div>
+              <div style="font-weight:600;margin-bottom:6px">${esc(x.q.q)}</div>
+              <div class="yours">✗ You chose: ${esc(x.q.options[x.pick])}</div>
+              <div class="right">✓ ${esc(x.q.options[0])}</div>
+              <div class="small muted" style="margin-top:6px">${esc(x.q.why)}</div>
+            </div>`).join("") : `<p style="text-align:center">Perfect round, nothing to review. 🎉</p>`}
+        </div>
+      </div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const ring = $(".score-ring .val"); if (ring) ring.style.strokeDashoffset = C * (1 - score / total);
+    }));
+    if ($("#retryWrong")) $("#retryWrong").addEventListener("click", () => startQuiz(shuffle(wrong.map(x => x.q))));
+    $("#again").addEventListener("click", () => { QZ = null; drawSetup(); });
+    keyHandler = null;
+  }
+
+  /* =========================================================
+     JEOPARDY
+     ========================================================= */
+  function viewJeopardy() {
+    function draw() {
+      const remaining = JEOPARDY.reduce((n, col, ci) => n + col.clues.filter((_, i) => !S.jp.done[`${ci}-${i}`]).length, 0);
+      app.innerHTML = `
+        <div class="eyebrow">Jeopardy</div>
+        <div class="jp-top">
+          <h1 style="margin:0">Class review board</h1>
+          <span class="spacer"></span>
+          <span class="muted small">${remaining} clue${remaining === 1 ? "" : "s"} left</span>
+          <span class="jp-score ${S.jp.score < 0 ? "neg" : ""}">${S.jp.score < 0 ? "−" : ""}$${Math.abs(S.jp.score).toLocaleString()}</span>
+          <button class="btn ghost small" id="resetBoard">Reset board</button>
+        </div>
+        <div class="board-scroll">
+          <div class="board">
+            ${JEOPARDY.map(col => `<div class="cat">${esc(col.cat)}</div>`).join("")}
+            ${[0, 1, 2, 3, 4].map(r => JEOPARDY.map((col, ci) => {
+              const key = `${ci}-${r}`, st = S.jp.done[key];
+              return `<button class="tile ${st || ""}" data-key="${key}" ${st ? "disabled" : ""} aria-label="${esc(col.cat)} for ${col.clues[r].v}">$${col.clues[r].v}</button>`;
+            }).join("")).join("")}
+          </div>
+        </div>
+        ${remaining === 0 ? `<div class="card empty" style="margin-top:18px"><h2>Board cleared!</h2><p>Final score: <b>$${S.jp.score.toLocaleString()}</b></p><button class="btn primary" id="again">Play again</button></div>` :
+          `<p class="small muted" style="margin-top:14px">Pick a tile, answer out loud, then reveal and be honest with yourself.</p>`}`;
+      $$(".tile").forEach(t => t.addEventListener("click", () => openClue(t.dataset.key)));
+      $("#resetBoard").addEventListener("click", reset);
+      if ($("#again")) $("#again").addEventListener("click", reset);
+    }
+    function reset() { S.jp = { done: {}, score: 0 }; save(); draw(); }
+    function openClue(key) {
+      const [ci, r] = key.split("-").map(Number);
+      const col = JEOPARDY[ci], cl = col.clues[r];
+      const back = document.createElement("div");
+      back.className = "modal-back";
+      back.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(col.cat)} for ${cl.v}">
+          <div class="mcat">${esc(col.cat)} · $${cl.v}</div>
+          <div class="mclue">${esc(cl.c)}</div>
+          <div id="ansArea">
+            <div class="row"><button class="btn primary" id="reveal">Reveal answer <span class="kbd" style="color:#1a1a1a;border-color:#1a1a1a55">Space</span></button></div>
+          </div>
+        </div>`;
+      document.body.appendChild(back);
+      back.addEventListener("click", e => { if (e.target === back) closeModal(); });
+      const reveal = () => {
+        back.querySelector("#ansArea").innerHTML = `
+          <div class="mans">${esc(cl.a)}</div>
+          <div class="row">
+            <button class="btn good" id="gotIt">I got it  +$${cl.v}</button>
+            <button class="btn bad" id="missIt">Missed it  −$${cl.v}</button>
+            <button class="btn" id="noScore">No score</button>
+          </div>`;
+        const mark = (st, delta) => { S.jp.done[key] = st; S.jp.score += delta; save(); closeModal(); draw(); };
+        back.querySelector("#gotIt").addEventListener("click", () => mark("right", cl.v));
+        back.querySelector("#missIt").addEventListener("click", () => mark("wrong", -cl.v));
+        back.querySelector("#noScore").addEventListener("click", () => mark("skip", 0));
+        modalKeys = e => {
+          if (e.key === "Escape") closeModal();
+          else if (e.key.toLowerCase() === "y") mark("right", cl.v);
+          else if (e.key.toLowerCase() === "n") mark("wrong", -cl.v);
+        };
+      };
+      back.querySelector("#reveal").addEventListener("click", reveal);
+      if (document.activeElement) document.activeElement.blur();
+      modalKeys = e => {
+        if (e.key === "Escape") closeModal();
+        else if (e.key === " ") { e.preventDefault(); reveal(); }
+      };
+    }
+    keyHandler = e => { if (modalKeys) modalKeys(e); };
+    draw();
+  }
+
+  let modalKeys = null;
+  function closeModal() {
+    document.querySelectorAll(".modal-back").forEach(m => m.remove());
+    modalKeys = null;
+  }
+
+  render();
+})();
+
+</script>
+</body>
+</html>
